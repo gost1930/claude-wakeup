@@ -1,3 +1,5 @@
+//go:build !nogui
+
 package main
 
 import (
@@ -178,32 +180,27 @@ func (a *app) picked() (int, int) {
 	return int(a.hour), int(a.minute)
 }
 
-func (a *app) persist(update func(c *config)) error {
-	a.mu.Lock()
-	defer a.mu.Unlock()
-	update(&a.cfg)
-	return saveConfig(a.cfg)
-}
-
 func (a *app) save() {
 	h, m := a.picked()
 	cur := a.snapshot()
-	if err := install(&cur, h, m); err != nil {
-		a.finish("", err)
-		return
-	}
-	err := a.persist(func(c *config) { c.Hour, c.Minute, c.Scheduled, c.Granted = h, m, true, true })
-	a.finish(fmt.Sprintf("Saved. Sends at %s daily.", hhmm(h, m)), err)
+	err := scheduleAt(&cur, h, m)
+	a.update(cur, err, fmt.Sprintf("Saved. Sends at %s daily.", hhmm(h, m)))
 }
 
 func (a *app) remove() {
 	cur := a.snapshot()
-	if err := uninstall(&cur); err != nil {
-		a.finish("", err)
-		return
+	err := unschedule(&cur)
+	a.update(cur, err, "Removed everything this app scheduled.")
+}
+
+// update stores the new config only when the action succeeded, then shows the result.
+func (a *app) update(cur config, err error, ok string) {
+	if err == nil {
+		a.mu.Lock()
+		a.cfg = cur
+		a.mu.Unlock()
 	}
-	err := a.persist(func(c *config) { c.Scheduled, c.Granted = false, false })
-	a.finish("Removed everything this app scheduled.", err)
+	a.finish(ok, err)
 }
 
 func (a *app) test() {
