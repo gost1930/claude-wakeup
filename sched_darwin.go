@@ -59,10 +59,7 @@ func install(c *config, h, m int) error {
 	if err := runCmd("launchctl", "bootstrap", launchTarget(), path); err != nil {
 		return err
 	}
-	if c.Granted {
-		return pmsetWake(h, m)
-	}
-	return nil
+	return pmsetWake(h, m)
 }
 
 func uninstall(c *config) error {
@@ -81,8 +78,6 @@ func uninstall(c *config) error {
 	return nil
 }
 
-func grant(c *config, h, m int) error { return pmsetWake(h, m) }
-
 func pmsetRepeat(args string) error {
 	script := fmt.Sprintf(`do shell script "pmset %s" with administrator privileges`, args)
 	return runCmd("osascript", "-e", script)
@@ -90,7 +85,7 @@ func pmsetRepeat(args string) error {
 
 func manualSteps() []string {
 	return []string{
-		"Click Grant permission: macOS asks for your password and runs pmset repeat wakeorpoweron at the wake time.",
+		"Press Save: macOS asks for your password once and runs pmset repeat wakeorpoweron at the wake time.",
 		"Wake from sleep works on Intel and Apple Silicon. Power on from full shutdown is reliable on Intel only.",
 		"Apple Silicon: sleep only, a shut down Mac will not start by itself.",
 		"MacBooks: keep the lid open or use a power adapter, and keep it plugged in.",

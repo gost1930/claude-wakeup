@@ -13,7 +13,7 @@ const osName = "Windows"
 
 const taskName = "claude-wakeup"
 
-const grantScript = `$ErrorActionPreference = 'Stop'
+const taskScript = `$ErrorActionPreference = 'Stop'
 try {
   powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1
   if ($LASTEXITCODE -ne 0) { exit 1 }
@@ -21,11 +21,6 @@ try {
   if ($LASTEXITCODE -ne 0) { exit 1 }
   powercfg /SETACTIVE SCHEME_CURRENT
   if ($LASTEXITCODE -ne 0) { exit 1 }
-} catch { exit 1 }
-`
-
-const taskScript = `$ErrorActionPreference = 'Stop'
-try {
   $a = New-ScheduledTaskAction -Execute %s -Argument %s
   $t = New-ScheduledTaskTrigger -Daily -At %s
   $s = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
@@ -80,11 +75,9 @@ func install(c *config, h, m int) error {
 
 func uninstall(c *config) error { return runElevated(removeScript) }
 
-func grant(c *config, h, m int) error { return runElevated(grantScript) }
-
 func manualSteps() []string {
 	return []string{
-		"Click Grant permission: Windows asks for admin approval and turns on Allow wake timers (powercfg) for the active power plan.",
+		"Press Save: Windows asks for admin approval once, creates the task and turns on Allow wake timers.",
 		"Stay signed in (locking the screen is fine). The task runs only while you are signed in.",
 		"Full shutdown: open BIOS/UEFI, find RTC Alarm or Power On by RTC, and set it to the wake time.",
 		"Laptops: keep plugged in. Modern Standby (S0) laptops may ignore wake timers.",

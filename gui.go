@@ -112,13 +112,13 @@ func (a *app) statusPanel() g.Widget {
 func (a *app) permissionPanel() g.Widget {
 	rows := []g.Widget{
 		g.Label("Wake permission"),
-		g.Label("To wake the computer from sleep, this app needs admin permission. Waking from a full shutdown cannot be done by software and needs manual BIOS setup (see below).").Wrapped(true),
+		g.Label("To wake the computer from sleep, this app needs admin permission. Save asks for it once. Waking from a full shutdown cannot be done by software and needs manual BIOS setup (see below).").Wrapped(true),
 		g.Label("The computer must stay plugged in and connected to the internet.").Wrapped(true),
 	}
 	if a.cfg.Granted {
-		rows = append(rows, coloredLabel(colorOK, "Permission granted"))
+		rows = append(rows, coloredLabel(colorOK, "Wake permission granted"))
 	}
-	rows = append(rows, a.button("Grant permission", a.grant), g.Labelf("Steps for %s:", osName))
+	rows = append(rows, g.Labelf("Steps for %s:", osName))
 	for i, s := range manualSteps() {
 		rows = append(rows, g.Labelf("%d. %s", i+1, s).Wrapped(true))
 	}
@@ -192,7 +192,7 @@ func (a *app) save() {
 		a.finish("", err)
 		return
 	}
-	err := a.persist(func(c *config) { c.Hour, c.Minute, c.Scheduled = h, m, true })
+	err := a.persist(func(c *config) { c.Hour, c.Minute, c.Scheduled, c.Granted = h, m, true, true })
 	a.finish(fmt.Sprintf("Saved. Sends at %s daily.", hhmm(h, m)), err)
 }
 
@@ -204,22 +204,6 @@ func (a *app) remove() {
 	}
 	err := a.persist(func(c *config) { c.Scheduled, c.Granted = false, false })
 	a.finish("Removed everything this app scheduled.", err)
-}
-
-func (a *app) grant() {
-	h, m := a.picked()
-	cur := a.snapshot()
-	if err := grant(&cur, h, m); err != nil {
-		a.finish("", err)
-		return
-	}
-	err := a.persist(func(c *config) {
-		c.Granted = true
-		if osName == "Linux" {
-			c.Hour, c.Minute, c.Scheduled = h, m, true
-		}
-	})
-	a.finish("Permission granted.", err)
 }
 
 func (a *app) test() {
