@@ -68,12 +68,9 @@ func uninstall(c *config) error {
 	return runCmd("pkexec", "/bin/sh", "-c", linuxRemove)
 }
 
-// grant on Linux installs the system-level timer, which is the privileged part.
-func grant(c *config, h, m int) error { return install(c, h, m) }
-
 func manualSteps() []string {
 	return []string{
-		"Click Grant permission: a system prompt asks for your password and installs a systemd timer with WakeSystem=true.",
+		"Press Save: a system prompt asks for your password once and installs a systemd timer with WakeSystem=true.",
 		"This wakes the computer from suspend (sleep). Check it with: systemctl list-timers claude-wakeup",
 		"Waking from full shutdown needs BIOS/UEFI support: enable the RTC alarm (Resume by RTC / Power On by RTC) and set it to the wake time.",
 		"Keep the app binary at the same path, or Save again after moving it.",

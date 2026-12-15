@@ -3,6 +3,7 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -13,13 +14,16 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            out: claude-wakeup-windows.exe
+            bin: claude-wakeup.exe
+            pkg: claude-wakeup-windows.zip
             flags: -ldflags "-H windowsgui"
           - os: macos-latest
-            out: claude-wakeup-macos
+            bin: claude-wakeup
+            pkg: claude-wakeup-macos.tar.gz
             flags: ""
           - os: ubuntu-latest
-            out: claude-wakeup-linux
+            bin: claude-wakeup
+            pkg: claude-wakeup-linux.tar.gz
             flags: ""
     runs-on: ${{ matrix.os }}
     steps:
@@ -32,8 +36,35 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev xorg-dev
       - name: Build
         shell: bash
-        run: go build ${{ matrix.flags }} -o "${{ matrix.out }}" .
+        env:
+          CGO_LDFLAGS_ALLOW: '-l:.*\.a'
+        run: go build ${{ matrix.flags }} -o "${{ matrix.bin }}" .
+      - name: Package (keeps the executable bit on macOS and Linux)
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            7z a "${{ matrix.pkg }}" "${{ matrix.bin }}"
+          else
+            tar -czf "${{ matrix.pkg }}" "${{ matrix.bin }}"
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.out }}
-          path: ${{ matrix.out }}
+          name: ${{ matrix.pkg }}
+          path: ${{ matrix.pkg }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
