@@ -21,7 +21,7 @@ jobs:
             bin: claude-wakeup
             pkg: claude-wakeup-macos.tar.gz
             flags: ""
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             bin: claude-wakeup
             pkg: claude-wakeup-linux.tar.gz
             flags: ""
