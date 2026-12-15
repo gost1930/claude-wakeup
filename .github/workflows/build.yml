@@ -52,9 +52,41 @@ jobs:
           name: ${{ matrix.pkg }}
           path: ${{ matrix.pkg }}
 
+  cli:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {goos: linux, goarch: amd64}
+          - {goos: linux, goarch: arm64}
+          - {goos: darwin, goarch: amd64}
+          - {goos: darwin, goarch: arm64}
+          - {goos: windows, goarch: amd64}
+    env:
+      CGO_ENABLED: "0"
+      GOOS: ${{ matrix.goos }}
+      GOARCH: ${{ matrix.goarch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build and package (terminal-only, no GUI libraries)
+        run: |
+          name="claude-wakeup-cli-${GOOS}-${GOARCH}"
+          bin=claude-wakeup; [ "$GOOS" = windows ] && bin=claude-wakeup.exe
+          go build -tags nogui -ldflags "-s -w" -o "$bin" .
+          if [ "$GOOS" = windows ]; then zip "$name.zip" "$bin"; pkg="$name.zip"; else tar -czf "$name.tar.gz" "$bin"; pkg="$name.tar.gz"; fi
+          echo "PKG=$pkg" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PKG }}
+          path: ${{ env.PKG }}
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build, cli]
     runs-on: ubuntu-latest
     permissions:
       contents: write
