@@ -36,6 +36,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev xorg-dev
       - name: Build
         shell: bash
+        env:
+          CGO_LDFLAGS_ALLOW: '-l:.*\.a'
         run: go build ${{ matrix.flags }} -o "${{ matrix.bin }}" .
       - name: Package (keeps the executable bit on macOS and Linux)
         shell: bash
