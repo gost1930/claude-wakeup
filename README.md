@@ -7,7 +7,7 @@
 
 claude-wakeup wakes your computer every day at a time you choose and sends one tiny message ("hi") to Claude Code. You get a desktop app for point-and-click setup, and a terminal-only version for servers, SSH and people who prefer the command line. Windows, macOS and Linux.
 
-<p align="center"><img src="docs/app.svg" alt="The claude-wakeup window: time picker, status and wake permission" width="420"></p>
+<p align="center"><img src="docs/app.svg" alt="The claude-wakeup window: time picker, status and wake permission" width="480"></p>
 
 ## Why use it
 
@@ -17,13 +17,13 @@ If your first message is at 09:00, your window runs 09:00 to 14:00. If you hit t
 
 If claude-wakeup sends "hi" at 06:00 while you are still asleep, your window runs 06:00 to 11:00. The next reset arrives in the middle of your morning, when you are working, instead of the middle of your afternoon.
 
-<p align="center"><img src="docs/timeline.svg" alt="Timeline: with claude-wakeup the second usage window starts at 11:00 instead of 14:00" width="900"></p>
+<p align="center"><img src="docs/timeline.svg" alt="Timeline: with claude-wakeup the second usage window starts at 11:00 instead of 14:00" width="100%"></p>
 
 It does not add usage. It only moves when your windows start and reset, so they fit your day. The message uses the small `haiku` model, so the cost is negligible.
 
 ## How it works
 
-<p align="center"><img src="docs/how-it-works.svg" alt="Scheduler wakes the computer, claude-wakeup sends hi, the 5-hour window starts" width="900"></p>
+<p align="center"><img src="docs/how-it-works.svg" alt="Scheduler wakes the computer, claude-wakeup sends hi, the 5-hour window starts" width="100%"></p>
 
 1. The operating system scheduler (Task Scheduler, launchd or systemd) wakes the computer **2 minutes before** your time. The extra minutes give the network time to come back.
 2. `claude-wakeup run` waits until your exact time.

@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" width="560" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Illustration of the claude-wakeup window">
-<rect width="560" height="640" rx="12" fill="#1a1d23"/>
-<rect width="560" height="30" rx="12" fill="#2a2e37"/><text x="280" y="20" font-size="13" fill="#cbd5e1" text-anchor="middle">Claude Wakeup</text>
-<text x="20" y="62" font-size="16" font-weight="700" fill="#f1f5f9">Claude Wakeup</text>
-<text x="20" y="84" font-size="12" fill="#a0a6b0">Sends "hi" to Claude Code daily so your 5-hour window starts early.</text>
-<line x1="20" y1="100" x2="540" y2="100" stroke="#3a3f4b"/>
-<text x="20" y="124" font-size="13" font-weight="600" fill="#4cc26a">Claude Code: found in PATH</text>
-<line x1="20" y1="140" x2="540" y2="140" stroke="#3a3f4b"/>
-<text x="20" y="164" font-size="12" fill="#cbd5e1">Time to send (24h, HH:MM)</text>
-<rect x="20" y="174" width="110" height="28" rx="4" fill="#2a2e37"/><text x="30" y="193" font-size="13" fill="#f1f5f9">7</text>
-<rect x="140" y="174" width="110" height="28" rx="4" fill="#2a2e37"/><text x="150" y="193" font-size="13" fill="#f1f5f9">30</text>
-<rect x="20" y="216" width="150" height="32" rx="5" fill="#3b6fd4"/><text x="95" y="237" font-size="13" fill="#fff" text-anchor="middle">Save / Update</text>
-<rect x="180" y="216" width="150" height="32" rx="5" fill="#3b6fd4"/><text x="255" y="237" font-size="13" fill="#fff" text-anchor="middle">Remove</text>
-<rect x="340" y="216" width="150" height="32" rx="5" fill="#3b6fd4"/><text x="415" y="237" font-size="13" fill="#fff" text-anchor="middle">Test now</text>
-<text x="20" y="270" font-size="12" fill="#4cc26a">Saved. Sends at 07:30 daily.</text>
-<line x1="20" y1="286" x2="540" y2="286" stroke="#3a3f4b"/>
-<text x="20" y="310" font-size="13" font-weight="600" fill="#f1f5f9">Status</text>
-<text x="20" y="332" font-size="12" fill="#cbd5e1">Scheduled time: 07:30 (computer wakes 2 min earlier)</text>
-<text x="20" y="352" font-size="12" fill="#cbd5e1">Next run: Thu 2026-12-17 07:30</text>
-<text x="20" y="376" font-size="12" fill="#a0a6b0">Last log lines:</text>
-<text x="20" y="396" font-size="11" fill="#cbd5e1">2026-12-16 07:30:04 OK (attempt 1): Hi! How can I help you today?</text>
-<line x1="20" y1="416" x2="540" y2="416" stroke="#3a3f4b"/>
-<text x="20" y="440" font-size="13" font-weight="600" fill="#f1f5f9">Wake permission</text>
-<text x="20" y="462" font-size="12" fill="#cbd5e1">Waking from sleep needs admin permission. Save asks once.</text>
-<text x="20" y="480" font-size="12" fill="#cbd5e1">The computer must stay plugged in and online.</text>
-<text x="20" y="504" font-size="12" fill="#4cc26a">Wake permission granted</text>
-<text x="20" y="534" font-size="12" fill="#cbd5e1">1. Press Save: one admin prompt, then it is done.</text>
-<text x="20" y="554" font-size="12" fill="#cbd5e1">2. Full shutdown: set an RTC alarm in the BIOS.</text>
-<text x="20" y="574" font-size="12" fill="#cbd5e1">3. Laptops: keep plugged in.</text>
-<text x="540" y="626" font-size="10" fill="#6b7280" text-anchor="end">illustration of the window</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Illustration of the claude-wakeup window"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#131d33"/></linearGradient><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#7d8fb0"/></marker></defs><rect width="600" height="700" rx="16" fill="url(#bg)"/><rect x="0.5" y="0.5" width="599" height="699" rx="15.5" fill="none" stroke="#2a3a5a"/>
+<path d="M0,16 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v24 h-600 z" fill="#1d2a47"/>
+<circle cx="26" cy="20" r="6.5" fill="#ff5f57"/>
+<circle cx="48" cy="20" r="6.5" fill="#febc2e"/>
+<circle cx="70" cy="20" r="6.5" fill="#28c840"/>
+<text x="300.0" y="26" font-size="14" fill="#9fb0cc" text-anchor="middle">Claude Wakeup</text>
+<text x="24" y="86" font-size="26" font-weight="800" fill="#e8eefb">Claude Wakeup</text>
+<text x="24" y="112" font-size="14.5" fill="#9fb0cc">Starts your 5-hour usage window before you do.</text>
+<rect x="20" y="132" width="560" height="52" rx="12" fill="#17233b" stroke="#2a3a5a"/>
+<circle cx="46" cy="158" r="7" fill="#34d399"/><text x="64" y="164" font-size="16" font-weight="600" fill="#34d399">Claude Code found</text>
+<rect x="20" y="198" width="560" height="150" rx="12" fill="#17233b" stroke="#2a3a5a"/>
+<text x="40" y="228" font-size="13" font-weight="700" letter-spacing="1" fill="#9fb0cc">SEND TIME (24H)</text>
+<rect x="40" y="240" width="130" height="40" rx="8" fill="#0f1a30" stroke="#2a3a5a"/><text x="56" y="267" font-size="20" font-weight="600" fill="#e8eefb">07</text><text x="154" y="266" font-size="12.5" fill="#9fb0cc" text-anchor="end">hour</text>
+<rect x="190" y="240" width="130" height="40" rx="8" fill="#0f1a30" stroke="#2a3a5a"/><text x="206" y="267" font-size="20" font-weight="600" fill="#e8eefb">30</text><text x="304" y="266" font-size="12.5" fill="#9fb0cc" text-anchor="end">min</text>
+<rect x="40" y="296" width="164" height="38" rx="9" fill="#5b9bff"/><text x="122" y="321" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">Save / Update</text>
+<rect x="217" y="296" width="164" height="38" rx="9" fill="#334462"/><text x="299" y="321" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">Remove</text>
+<rect x="394" y="296" width="164" height="38" rx="9" fill="#334462"/><text x="476" y="321" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">Test now</text>
+<rect x="20" y="362" width="560" height="150" rx="12" fill="#17233b" stroke="#2a3a5a"/>
+<text x="40" y="392" font-size="13" font-weight="700" letter-spacing="1" fill="#9fb0cc">STATUS</text>
+<text x="40" y="418" font-size="15" fill="#e8eefb">Scheduled daily at <tspan font-weight="700">07:30</tspan> (wakes 2 min earlier)</text>
+<text x="40" y="442" font-size="15" fill="#e8eefb">Next run: <tspan font-weight="700">Thu 2026-12-17 07:30</tspan></text>
+<rect x="40" y="456" width="520" height="40" rx="8" fill="#0f1a30"/><text x="52" y="481" font-size="13" fill="#9fb0cc" font-family="Consolas, Menlo, monospace">2026-12-16 07:30:04  OK (attempt 1)</text>
+<rect x="20" y="526" width="560" height="150" rx="12" fill="#17233b" stroke="#2a3a5a"/>
+<circle cx="46" cy="556" r="7" fill="#34d399"/><text x="64" y="562" font-size="16" font-weight="600" fill="#34d399">Wake permission granted</text>
+<text x="40" y="598" font-size="14.5" fill="#e8eefb">1.  Save asks for admin rights once.</text>
+<text x="40" y="626" font-size="14.5" fill="#e8eefb">2.  Keep the computer plugged in and online.</text>
+<text x="40" y="654" font-size="14.5" fill="#e8eefb">3.  Full shutdown: set an RTC alarm in the BIOS.</text>
+<text x="576" y="692" font-size="11" fill="#6b7d9c" text-anchor="end">illustration</text>
 </svg>
